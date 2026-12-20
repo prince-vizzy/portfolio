@@ -388,6 +388,11 @@ const Portfolio = () => {
       const setter = map[h];
       if (setter) setter(true);
       else if (APP_DOCS[h]) setActiveApp(h);
+      // Once the project has opened, drop the hash so a refresh (or closing the project)
+      // does not reopen it. replaceState does not fire hashchange.
+      if (setter || APP_DOCS[h]) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
