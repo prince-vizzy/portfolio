@@ -3,45 +3,31 @@ import React, { useEffect, useState } from 'react';
 const GREEN = '#217522';
 const MINT = '#1D9E75';
 
-// Full-screen modal for an app project. Tabs: Documentation (default), Screenshots, Live demo.
-// Tabs with nothing to show are hidden. `renderDemo` returns the live demo for the app.
-export default function AppModal({ app, onClose, assetUrl, renderDemo }) {
-  const [tab, setTab] = useState('docs');
-  const [lightbox, setLightbox] = useState(null);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+// Full-screen case study for an app project: summary header, then the problem, approach,
+// features, key decisions and outcome. A row of jump links lets a reader skip ahead.
+export default function AppModal({ app, onClose }) {
   const [closeHover, setCloseHover] = useState(false);
-
-  const hasShots = app.screenshots && app.screenshots.length > 0;
-  const hasDemo = Boolean(app.demo) && Boolean(renderDemo);
-
-  const tabs = [
-    { id: 'docs', label: 'Documentation' },
-    ...(hasShots ? [{ id: 'shots', label: `Screenshots (${app.screenshots.length})` }] : []),
-    ...(hasDemo ? [{ id: 'demo', label: 'Live demo' }] : []),
-  ];
-
-  useEffect(() => {
-    setTab('docs');
-    setLightbox(null);
-  }, [app.id]);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        if (lightbox) setLightbox(null);
-        else onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox, onClose]);
+  }, [onClose]);
 
-  const isDemo = tab === 'demo' && app.demo === 'iframe';
+  const jump = (heading) => {
+    const el = document.getElementById(`${app.id}-${slug(heading)}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${app.title} project`}
+      aria-label={`${app.title} case study`}
       style={{
         position: 'fixed',
         inset: 0,
@@ -49,10 +35,8 @@ export default function AppModal({ app, onClose, assetUrl, renderDemo }) {
         background: 'rgba(3, 3, 3, 0.97)',
         backdropFilter: 'blur(18px)',
         WebkitBackdropFilter: 'blur(18px)',
-        overflowY: isDemo ? 'hidden' : 'auto',
+        overflowY: 'auto',
         animation: 'titanicFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-        display: 'flex',
-        flexDirection: 'column',
       }}
     >
       <button
@@ -95,143 +79,80 @@ export default function AppModal({ app, onClose, assetUrl, renderDemo }) {
         ))}
       </button>
 
-      {/* Header + tabs */}
-      <div style={{ maxWidth: 1100, width: '100%', margin: '0 auto', padding: '28px 16px 0' }}>
+      <article style={{ maxWidth: 860, margin: '0 auto', padding: '28px 16px 80px', color: '#d4d4d4' }}>
         <p style={{ fontSize: 10, letterSpacing: '0.35em', textTransform: 'uppercase', color: GREEN, fontWeight: 700 }}>
           {app.tag}
         </p>
-        <h2 style={{ fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 300, letterSpacing: '0.04em', margin: '6px 0 18px', color: '#fff' }}>
+        <h2 style={{ fontSize: 'clamp(26px, 4.5vw, 44px)', fontWeight: 300, letterSpacing: '0.04em', margin: '6px 0 22px', color: '#fff' }}>
           {app.title}
         </h2>
-        <div role="tablist" style={{ display: 'flex', gap: 4, borderBottom: '1px solid rgba(255,255,255,0.1)', overflowX: 'auto' }}>
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
-              style={{
-                padding: '10px 16px',
-                fontSize: 11,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-                background: 'none',
-                border: 'none',
-                borderBottom: `2px solid ${tab === t.id ? MINT : 'transparent'}`,
-                color: tab === t.id ? '#fff' : 'rgba(255,255,255,0.5)',
-                cursor: 'pointer',
-                marginBottom: -1,
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Body */}
-      {tab === 'docs' && (
-        <div style={{ maxWidth: 1100, width: '100%', margin: '0 auto', padding: '28px 16px 64px', color: '#d4d4d4' }}>
-          <p style={{ fontSize: 15, lineHeight: 1.75, fontWeight: 300, maxWidth: 760 }}>{app.summary}</p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '20px 0 8px' }}>
-            {app.stack.map((s) => (
-              <span
-                key={s}
-                style={{
-                  fontFamily: 'monospace',
-                  fontSize: 11,
-                  padding: '3px 10px',
-                  border: '1px solid rgba(29,158,117,0.35)',
-                  color: MINT,
-                  borderRadius: 4,
-                }}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-
-          {app.sections.map((s) => (
-            <section key={s.heading} style={{ marginTop: 36, maxWidth: 760 }}>
-              <h3 style={{ fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#fff', opacity: 0.85, marginBottom: 12 }}>
-                {s.heading}
-              </h3>
-              {s.body && <p style={{ fontSize: 14, lineHeight: 1.75, fontWeight: 300 }}>{s.body}</p>}
-              {s.bullets && (
-                <ul style={{ margin: '8px 0 0', paddingLeft: 18, listStyle: 'disc', fontSize: 14, lineHeight: 1.75, fontWeight: 300 }}>
-                  {s.bullets.map((b) => (
-                    <li key={b} style={{ marginBottom: 6 }}>{b}</li>
-                  ))}
-                </ul>
-              )}
-              {s.table && (
-                <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 10, fontSize: 13 }}>
-                  <tbody>
-                    {s.table.map(([k, v]) => (
-                      <tr key={k} style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                        <td style={{ padding: '8px 12px 8px 0', color: MINT, whiteSpace: 'nowrap', verticalAlign: 'top', fontFamily: 'monospace' }}>{k}</td>
-                        <td style={{ padding: '8px 0', fontWeight: 300 }}>{v}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </section>
-          ))}
-        </div>
-      )}
-
-      {tab === 'shots' && (
-        <div
+        {/* Summary header */}
+        <dl
           style={{
-            maxWidth: 1100,
-            width: '100%',
-            margin: '0 auto',
-            padding: '28px 16px 64px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-            gap: 18,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+            gap: '14px 24px',
+            margin: 0,
+            padding: '18px 0',
+            borderTop: '1px solid rgba(255,255,255,0.1)',
+            borderBottom: '1px solid rgba(255,255,255,0.1)',
           }}
         >
-          {app.screenshots.map((s) => (
-            <figure key={s.src} style={{ margin: 0 }}>
-              <button
-                onClick={() => setLightbox(s)}
-                aria-label={`Enlarge: ${s.caption}`}
-                style={{ padding: 0, border: '1px solid rgba(255,255,255,0.1)', background: '#0b0b0b', cursor: 'zoom-in', display: 'block', width: '100%', borderRadius: 8, overflow: 'hidden' }}
-              >
-                <img src={assetUrl(s.src)} alt={s.caption} loading="lazy" style={{ width: '100%', display: 'block' }} />
-              </button>
-              <figcaption style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', marginTop: 8, letterSpacing: '0.1em' }}>{s.caption}</figcaption>
-            </figure>
+          {app.facts.map(([k, v]) => (
+            <div key={k}>
+              <dt style={{ fontSize: 10, letterSpacing: '0.25em', textTransform: 'uppercase', color: MINT, marginBottom: 4 }}>{k}</dt>
+              <dd style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: '#e5e5e5' }}>{v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '18px 0 0' }}>
+          {app.stack.map((s) => (
+            <span
+              key={s}
+              style={{ fontFamily: 'monospace', fontSize: 11, padding: '3px 10px', border: '1px solid rgba(29,158,117,0.35)', color: MINT, borderRadius: 4 }}
+            >
+              {s}
+            </span>
           ))}
         </div>
-      )}
 
-      {tab === 'demo' && app.demo === 'iframe' && (
-        <iframe
-          title={`${app.title} demo`}
-          src={renderDemo(app.id)}
-          style={{ flex: 1, width: '100%', border: 0, display: 'block', minHeight: 0 }}
-        />
-      )}
+        {/* Jump links */}
+        <nav aria-label="Sections" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', margin: '22px 0 0' }}>
+          {app.sections.map((s) => (
+            <button
+              key={s.heading}
+              onClick={() => jump(s.heading)}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}
+            >
+              {s.heading}
+            </button>
+          ))}
+        </nav>
 
-      {tab === 'demo' && app.demo === 'component' && (
-        <div style={{ maxWidth: 1100, width: '100%', margin: '0 auto', padding: '20px 16px 56px' }}>
-          {renderDemo(app.id)}
-        </div>
-      )}
-
-      {lightbox && (
-        <div
-          onClick={() => setLightbox(null)}
-          style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,0.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, cursor: 'zoom-out' }}
-        >
-          <img src={assetUrl(lightbox.src)} alt={lightbox.caption} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
-        </div>
-      )}
+        {app.sections.map((s) => (
+          <section key={s.heading} id={`${app.id}-${slug(s.heading)}`} style={{ marginTop: 44, scrollMarginTop: 20 }}>
+            <h3 style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#fff', opacity: 0.9, marginBottom: 14 }}>
+              {s.heading}
+            </h3>
+            {s.body && <p style={{ fontSize: 15, lineHeight: 1.8, fontWeight: 300, margin: 0 }}>{s.body}</p>}
+            {s.bullets && (
+              <ul style={{ margin: '4px 0 0', paddingLeft: 18, listStyle: 'disc', fontSize: 14.5, lineHeight: 1.75, fontWeight: 300 }}>
+                {s.bullets.map((b, i) =>
+                  typeof b === 'string' ? (
+                    <li key={i} style={{ marginBottom: 10 }}>{b}</li>
+                  ) : (
+                    <li key={i} style={{ marginBottom: 10 }}>
+                      <strong style={{ color: '#fff', fontWeight: 500 }}>{/[.:]$/.test(b.t) ? b.t : `${b.t}:`}</strong> {b.d}
+                    </li>
+                  )
+                )}
+              </ul>
+            )}
+          </section>
+        ))}
+      </article>
     </div>
   );
 }

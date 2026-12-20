@@ -6,12 +6,10 @@ import Chart from 'chart.js/auto';
 import DecryptedText from './DecryptedText';
 import ParticleBackground from './ParticleBackground';
 import TitanicDashboard from './TitanicDashboard';
-import MpesaTrackerDashboard from './MpesaTrackerDashboard';
 import AppModal from './AppModal';
 import { APP_DOCS, APP_ORDER } from './appDocs';
 import DataPipelineDashboard from './DataPipelineDashboard';
 import GenderPartnersStudyDashboard from './GenderPartnersStudyDashboard';
-import AlitaFlowShowcase from './AlitaFlowShowcase';
 import LogoLoop from './components/LogoLoop';
 import {
   FaCalculator,
@@ -787,7 +785,7 @@ const Portfolio = () => {
                 role="button"
                 tabIndex={0}
                 onKeyDown={e => e.key === 'Enter' && setActiveApp(id)}
-                aria-label={`Open ${app.title} documentation`}
+                aria-label={`Open ${app.title} case study`}
               >
                 <div className="w-full md:w-56">
                   <TiltedCard
@@ -814,7 +812,7 @@ const Portfolio = () => {
                     {app.chips.map((c) => <span key={c}>[ {c} ]</span>)}
                   </div>
                   <p className="text-[10px] text-[#1D9E75] uppercase tracking-widest group-hover:text-white transition-colors">
-                    Read the documentation →
+                    Read the case study →
                   </p>
                 </div>
               </div>
@@ -1016,20 +1014,9 @@ const Portfolio = () => {
       )}
 
 
-      {/* App project modal: Documentation / Screenshots / Live demo */}
+      {/* App project case study */}
       {activeApp && APP_DOCS[activeApp] && (
-        <AppModal
-          app={APP_DOCS[activeApp]}
-          onClose={() => setActiveApp(null)}
-          assetUrl={assetUrl}
-          renderDemo={(id) => {
-            if (id === 'darts') return assetUrl('/darts-app/index.html');
-            if (id === 'shii-ngapi') return assetUrl('/shii-ngapi-demo/index.html');
-            if (id === 'mpesa') return <MpesaTrackerDashboard />;
-            if (id === 'alita-flow') return <AlitaFlowShowcase />;
-            return null;
-          }}
-        />
+        <AppModal app={APP_DOCS[activeApp]} onClose={() => setActiveApp(null)} />
       )}
 
       <style>{`
