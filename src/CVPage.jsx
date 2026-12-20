@@ -299,7 +299,7 @@ const CVPage = () => {
               </div>
               <div>
                 <span className="font-bold" style={{ color: GREEN }}>Databases: </span>
-                SQL (WHERE, GROUP BY, INNER/LEFT JOIN), relational database design, data modeling, SQLite
+                SQL (WHERE, GROUP BY, INNER/LEFT JOIN), relational database design, data modeling, PostgreSQL (Supabase), SQLite
               </div>
               <div>
                 <span className="font-bold" style={{ color: GREEN }}>Tools: </span>
@@ -307,7 +307,7 @@ const CVPage = () => {
               </div>
               <div>
                 <span className="font-bold" style={{ color: GREEN }}>Frameworks &amp; Libraries: </span>
-                React, Flask, Scikit-learn, SciPy, NetworkX, ggplot2
+                React, Flutter, Flask, Scikit-learn, SciPy, NetworkX, ggplot2
               </div>
               <div>
                 <span className="font-bold" style={{ color: GREEN }}>Methods: </span>
@@ -463,6 +463,41 @@ const CVPage = () => {
                 bullets={[
                   'Built a Flutter / Dart Android app with event-based listeners that intercept M-Pesa SMS notifications in real time, parse transaction details, and auto-categorise spending by merchant.',
                   'Tracked budgets with live charts; persisted all data locally in SQLite for an offline-first, server-less experience.',
+                ]}
+              />
+
+              <ExperienceBlock
+                title="Border Wallet — Android money-agent app (Kenya–Tanzania border)"
+                bullets={[
+                  'Built a Flutter / Dart app on Supabase (PostgreSQL) that keeps customer balances in KES and TZS, pays out in the other currency at the rate used, and issues numbered receipts sent by WhatsApp or SMS.',
+                  'Made it offline-first: receipts made without internet get reserved numbers and sync in order later; refused changes are listed to retry or discard.',
+                  'Designed for money safety: row-level security, writes only through server-side functions, append-only receipts, integer minor-unit amounts, and idempotent writes. Added a PIN and fingerprint lock, and SQL (pgTAP) and Dart tests.',
+                ]}
+              />
+
+              <ExperienceBlock
+                title="Enduata Maize Logistics — Trip and profit tracking app (client project)"
+                bullets={[
+                  'Built a Flutter / Dart Android app on Supabase (PostgreSQL) for a maize haulage business, recording each trip’s purchase, route taxes in several currencies, fuel, sales and truck running costs.',
+                  'Produced profit per trip, per truck and per month from database views; the formulas are tested in SQL and in Dart against shared fixtures so they cannot drift apart.',
+                  'Added a trip lifecycle with a full audit trail, and CI on GitHub Actions running database, calculation and app tests on every push.',
+                ]}
+              />
+
+              <ExperienceBlock
+                title="Alita Flow — Offline-first inventory &amp; point-of-sale PWA"
+                bullets={[
+                  'Built a React / Vite progressive web app for a hardware shop and a food trolley to browse stock, sell, and restock, with stock synced live to a Google Sheet through a Google Apps Script web app.',
+                  'Implemented an offline action queue: sales and restocks made without internet are stored with their real timestamps and sync automatically once back online; failed actions are surfaced as errors instead of being lost.',
+                  'Modelled daily-resetting cooked-stock logic for the trolley with a 7-day waste report.',
+                ]}
+              />
+
+              <ExperienceBlock
+                title="Rental — Property listings marketplace"
+                bullets={[
+                  'Built a React web app on Firebase (Authentication, Firestore, Storage) with property listings, map view, bookmarks, agent profiles, real-time chat and a listing upload page.',
+                  'Added natural-language search where the Gemini API ranks listings against what the user types.',
                 ]}
               />
 

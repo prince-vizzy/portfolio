@@ -22,6 +22,9 @@
     .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#f2f7ff;color:#0b66c3;font-size:11px;border:1px solid rgba(11,102,195,0.08)}
     .section .small ul li strong{display:block;margin-bottom:6px}
     .keyfinding{font-size:12px;color:#444;margin-top:6px}
+    h2{break-after:avoid}
+    .section{break-inside:avoid}
+    .section:has(> .small > li > strong a){break-inside:auto}
   </style>
 </head>
 <body>
@@ -49,10 +52,10 @@
   <div class="section">
     <h2>Skills</h2>
     <ul class="small">
-      <li><strong>Languages:</strong> Python (Pandas, NumPy), SQL, R, JavaScript</li>
+      <li><strong>Languages:</strong> Python (Pandas, NumPy), SQL, R, JavaScript, Dart (Flutter)</li>
       <li><strong>Analysis:</strong> Data cleaning & validation, EDA, KPI reporting, hypothesis testing</li>
       <li><strong>BI & Viz:</strong> Power BI, Power Query, Excel (PivotTables), Chart.js, Streamlit</li>
-      <li><strong>Databases & Tools:</strong> SQLite, relational joins, Git, Docker, AWS basics</li>
+      <li><strong>Databases & Tools:</strong> PostgreSQL / Supabase, SQLite, relational joins, Git, GitHub Actions, Docker, AWS basics</li>
       <li><strong>Methods:</strong> ETL/pipelines, data modeling, regression, statistical testing</li>
       <li><strong>Spoken:</strong> English, Swahili</li>
     </ul>
@@ -117,6 +120,37 @@
           <li>Journey planner with multi-hop routing, live fare estimates and route polylines; built with Flask and integrated map visualisations.</li>
           <li>My role: systems designer & integrator — developed routing logic, integrated mapping APIs, and validated route accuracy with sample trips.</li>
           <li><strong>Key findings:</strong> simulated routing shows reduced journey times on common origin–destination pairs and highlights cost-efficient transfers; useful for planning and fare transparency.</li>
+        </ul>
+      </li>
+
+      <li><strong><a href="https://vic-k.vercel.app/#border-wallet" target="_blank" rel="noopener noreferrer">Border Wallet — Android money-agent app (Kenya–Tanzania border)</a></strong>
+        <ul>
+          <li>Flutter/Dart app with a Supabase (PostgreSQL) backend that keeps customer balances in KES and TZS, handles payouts in the other currency at the rate used, and issues numbered receipts sent by WhatsApp or SMS; works offline and syncs in order when back online.</li>
+          <li>My role: sole developer — designed the database and money rules, wrote the app, PIN/fingerprint lock and offline queue, and the SQL (pgTAP) and Dart tests.</li>
+          <li><strong>Key design choices:</strong> row-level security, writes only through server-side functions, append-only receipts (void, never delete), money stored as integers in minor units, and idempotent writes so a retry never records anything twice.</li>
+        </ul>
+      </li>
+
+      <li><strong><a href="https://vic-k.vercel.app/#enduata" target="_blank" rel="noopener noreferrer">Enduata Maize Logistics — Trip and profit tracking app (client project)</a></strong>
+        <ul>
+          <li>Flutter/Dart Android app with a Supabase (PostgreSQL) backend replacing paper and spreadsheets for a maize haulage business: records each trip's purchase, route taxes in several currencies, fuel, sales and truck running costs.</li>
+          <li>My role: sole developer — modelled the data, wrote the profit views and the app, set up the trip lifecycle with a full audit trail, and built CI (GitHub Actions) running database, calculation and app tests.</li>
+          <li><strong>Key outcome:</strong> profit per trip, per truck and per month from one source of truth; the formulas are tested in SQL and in Dart against the same fixtures so they cannot drift apart.</li>
+        </ul>
+      </li>
+
+      <li><strong><a href="https://vic-k.vercel.app/#alita-flow" target="_blank" rel="noopener noreferrer">Alita Flow — Offline-first inventory & point-of-sale PWA</a></strong>
+        <ul>
+          <li>React/Vite progressive web app for a hardware shop and a food trolley: browse stock, sell, and restock, with stock synced live to a Google Sheet through a Google Apps Script web app.</li>
+          <li>My role: sole developer — built the app, the offline action queue (sales and restocks made offline sync automatically, with real timestamps, once back online) and the Apps Script backend.</li>
+          <li><strong>Key design choices:</strong> two independent sections sharing one offline queue; daily-resetting cooked-stock logic with a 7-day waste report; failed queued actions are surfaced as errors rather than lost.</li>
+        </ul>
+      </li>
+
+      <li><strong><a href="https://vic-k.vercel.app/#rental" target="_blank" rel="noopener noreferrer">Rental — Property listings marketplace</a></strong>
+        <ul>
+          <li>React web app with Firebase (Authentication, Firestore, Storage): property listings with map view, bookmarks, agent profiles, real-time chat and a listing upload page.</li>
+          <li>My role: sole developer — built the interface and data flows, and added natural-language search where the Gemini API ranks listings against the user's query.</li>
         </ul>
       </li>
 

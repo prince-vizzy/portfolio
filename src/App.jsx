@@ -7,6 +7,8 @@ import DecryptedText from './DecryptedText';
 import ParticleBackground from './ParticleBackground';
 import TitanicDashboard from './TitanicDashboard';
 import MpesaTrackerDashboard from './MpesaTrackerDashboard';
+import AppModal from './AppModal';
+import { APP_DOCS, APP_ORDER } from './appDocs';
 import DataPipelineDashboard from './DataPipelineDashboard';
 import GenderPartnersStudyDashboard from './GenderPartnersStudyDashboard';
 import AlitaFlowShowcase from './AlitaFlowShowcase';
@@ -297,12 +299,9 @@ const Portfolio = () => {
   const [isProfileHovered, setIsProfileHovered] = useState(false);
   const [isCVOpen, setIsCVOpen] = useState(false);
   const [showTitanicDashboard, setShowTitanicDashboard] = useState(false);
-  const [showDartsApp, setShowDartsApp] = useState(false);
-  const [showShiiNgapi, setShowShiiNgapi] = useState(false);
-  const [showMpesaTracker, setShowMpesaTracker] = useState(false);
+  const [activeApp, setActiveApp] = useState(null);
   const [showPipeline, setShowPipeline] = useState(false);
   const [showGenderStudy, setShowGenderStudy] = useState(false);
-  const [showAlitaFlow, setShowAlitaFlow] = useState(false);
   const [skillsDecrypted, setSkillsDecrypted] = useState(false);
   const [closeXHovered, setCloseXHovered] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
@@ -331,7 +330,7 @@ const Portfolio = () => {
     }
   };
 
-  const isOverlayOpen = isCVOpen || showTitanicDashboard || showDartsApp || showShiiNgapi || showMpesaTracker || showPipeline || showGenderStudy || showAlitaFlow;
+  const isOverlayOpen = isCVOpen || showTitanicDashboard || Boolean(activeApp) || showPipeline || showGenderStudy;
 
   useEffect(() => {
     if (!isOverlayOpen) return undefined;
@@ -369,9 +368,6 @@ const Portfolio = () => {
     const handleKey = (e) => {
       if (e.key === 'Escape') {
         setShowTitanicDashboard(false);
-        setShowDartsApp(false);
-        setShowShiiNgapi(false);
-        setShowMpesaTracker(false);
         setShowPipeline(false);
         setShowGenderStudy(false);
         setIsCVOpen(false);
@@ -387,15 +383,13 @@ const Portfolio = () => {
       const h = window.location.hash.replace('#', '').toLowerCase();
       const map = {
         titanic: setShowTitanicDashboard,
-        darts: setShowDartsApp,
-        mpesa: setShowMpesaTracker,
         pipeline: setShowPipeline,
         gender: setShowGenderStudy,
-        'shii-ngapi': setShowShiiNgapi,
         cv: setIsCVOpen,
       };
       const setter = map[h];
       if (setter) setter(true);
+      else if (APP_DOCS[h]) setActiveApp(h);
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
@@ -695,87 +689,7 @@ const Portfolio = () => {
             </div>
           </div>
 
-          {/* Darts app card - opens the scorer */}
-          <div
-            className="group cursor-pointer max-w-2xl w-full"
-            onClick={() => setShowDartsApp(true)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => e.key === 'Enter' && setShowDartsApp(true)}
-            aria-label="Open Darts Scoring app"
-          >
-            <TiltedCard
-              imageSrc={assetUrl('/darts.png')}
-              altText="Darts Scoring and Dashboard App"
-              containerHeight="auto"
-              imageWidth="100%"
-              className="aspect-square w-full"
-            />
-            <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">
-              <div className="flex items-center gap-4">
-                <h4 className="text-base md:text-xl font-light tracking-widest uppercase group-hover:text-[#217522] transition-all leading-tight">
-                  Darts Scoring App
-                </h4>
-                <span className="px-2 py-0.5 border border-[#217522]/30 text-[#217522] text-[8px] uppercase tracking-widest rounded">
-                  React App
-                </span>
-              </div>
-              <p className="text-xs md:text-sm text-gray-300 leading-relaxed max-w-md font-light">
-                A live two-player darts scorer with 501/301 countdown logic, head-to-head history,
-                saved player suggestions, reactive win probability, set momentum, and checkout stats.
-              </p>
-              <div className="flex flex-wrap gap-2 md:gap-4 text-[9px] md:text-[10px] text-gray-400 font-mono">
-                <span>[ React ]</span>
-                <span>[ Local Storage ]</span>
-                <span>[ Live Scoring ]</span>
-              </div>
-              <p className="text-[10px] text-[#1D9E75] uppercase tracking-widest group-hover:text-white transition-colors">
-                Click to play â†'
-              </p>
-            </div>
-          </div>
 
-          {/* M-Pesa Tracker card — opens budget dashboard demo */}
-          <div
-            className="group cursor-pointer max-w-2xl w-full"
-            onClick={() => setShowMpesaTracker(true)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => e.key === 'Enter' && setShowMpesaTracker(true)}
-            aria-label="Open M-Pesa Budget Tracker demo"
-          >
-            <TiltedCard
-              imageSrc={assetUrl('/finance.png')}
-              altText="M-Pesa Budget Tracker Flutter App"
-              containerHeight="auto"
-              imageWidth="100%"
-              className="aspect-square w-full"
-            />
-            <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">
-              <div className="flex items-center gap-4">
-                <h4 className="text-base md:text-xl font-light tracking-widest uppercase group-hover:text-[#217522] transition-all leading-tight">
-                  M-Pesa Budget Tracker
-                </h4>
-                <span className="px-2 py-0.5 border border-[#217522]/30 text-[#217522] text-[8px] uppercase tracking-widest rounded">
-                  Flutter App
-                </span>
-              </div>
-              <p className="text-xs md:text-sm text-gray-300 leading-relaxed max-w-md font-light">
-                An Android app that intercepts M-Pesa SMS notifications in real time, parses transaction
-                details, auto-categorizes spending by merchant, and tracks budgets with live charts —
-                all stored locally in SQLite with no server required.
-              </p>
-              <div className="flex flex-wrap gap-2 md:gap-4 text-[9px] md:text-[10px] text-gray-400 font-mono">
-                <span>[ Flutter / Dart ]</span>
-                <span>[ SQLite ]</span>
-                <span>[ Android Native ]</span>
-                <span>[ Chart.js ]</span>
-              </div>
-              <p className="text-[10px] text-[#1D9E75] uppercase tracking-widest group-hover:text-white transition-colors">
-                Click to explore demo →
-              </p>
-            </div>
-          </div>
 
           {/* Data Pipeline card — opens milestone dashboard */}
           <div
@@ -861,91 +775,51 @@ const Portfolio = () => {
             </div>
           </div>
 
-          {/* Shii Ngapi card — opens transit demo */}
-          <div
-            className="group cursor-pointer max-w-2xl w-full"
-            onClick={() => setShowShiiNgapi(true)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => e.key === 'Enter' && setShowShiiNgapi(true)}
-            aria-label="Open Shii Ngapi transit planner demo"
-          >
-            <div className="w-full md:w-56">
-              <TiltedCard
-                imageSrc={assetUrl('/matatu-hero.png')}
-                altText="Shii Ngapi — Nairobi Transit Planner"
-                containerHeight="auto"
-                imageWidth="100%"
-                objectFit="contain"
-              />
-            </div>
-            <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">
-              <div className="flex items-center gap-4">
-                <h4 className="text-base md:text-xl font-light tracking-widest uppercase group-hover:text-[#217522] transition-all leading-tight">
-                  Shii Ngapi
-                </h4>
-                <span className="px-2 py-0.5 border border-[#217522]/30 text-[#217522] text-[8px] uppercase tracking-widest rounded">
-                  Transit App
-                </span>
-              </div>
-              <p className="text-xs md:text-sm text-gray-300 leading-relaxed max-w-md font-light">
-                A Nairobi matatu journey planner that finds the fastest route between any two points,
-                shows transfer stages, live fare estimates, and renders polylines on a live map.
-                Built with a multi-hop routing engine and Google Maps integration.
-              </p>
-              <div className="flex flex-wrap gap-2 md:gap-4 text-[9px] md:text-[10px] text-gray-400 font-mono">
-                <span>[ Python / Flask ]</span>
-                <span>[ Routing Engine ]</span>
-                <span>[ GIS / Maps ]</span>
-              </div>
-              <p className="text-[10px] text-[#1D9E75] uppercase tracking-widest group-hover:text-white transition-colors">
-                Click to try demo →
-              </p>
-            </div>
-          </div>
 
-          {/* Alita Flow card — opens the showcase dashboard */}
-          <div
-            className="group cursor-pointer max-w-2xl w-full"
-            onClick={() => setShowAlitaFlow(true)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => e.key === 'Enter' && setShowAlitaFlow(true)}
-            aria-label="Open Alita Flow showcase"
-          >
-            <div className="w-full md:w-56">
-              <TiltedCard
-                imageSrc={assetUrl('/alita-flow.png')}
-                altText="Alita Flow — Inventory & Sales PWA"
-                containerHeight="auto"
-                imageWidth="100%"
-                objectFit="contain"
-              />
-            </div>
-            <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">
-              <div className="flex items-center gap-4">
-                <h4 className="text-base md:text-xl font-light tracking-widest uppercase group-hover:text-[#217522] transition-all leading-tight">
-                  Alita Flow
-                </h4>
-                <span className="px-2 py-0.5 border border-[#217522]/30 text-[#217522] text-[8px] uppercase tracking-widest rounded">
-                  PWA
-                </span>
+          {/* App projects: each opens AppModal (Documentation / Screenshots / Live demo) */}
+          {APP_ORDER.map((id) => {
+            const app = APP_DOCS[id];
+            return (
+              <div
+                key={id}
+                className="group cursor-pointer max-w-2xl w-full"
+                onClick={() => setActiveApp(id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={e => e.key === 'Enter' && setActiveApp(id)}
+                aria-label={`Open ${app.title} documentation`}
+              >
+                <div className="w-full md:w-56">
+                  <TiltedCard
+                    imageSrc={assetUrl(app.cardImage)}
+                    altText={app.cardAlt}
+                    containerHeight="auto"
+                    imageWidth="100%"
+                    objectFit="contain"
+                  />
+                </div>
+                <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">
+                  <div className="flex items-center gap-4">
+                    <h4 className="text-base md:text-xl font-light tracking-widest uppercase group-hover:text-[#217522] transition-all leading-tight">
+                      {app.title}
+                    </h4>
+                    <span className="px-2 py-0.5 border border-[#217522]/30 text-[#217522] text-[8px] uppercase tracking-widest rounded">
+                      {app.tag}
+                    </span>
+                  </div>
+                  <p className="text-xs md:text-sm text-gray-300 leading-relaxed max-w-md font-light">
+                    {app.cardSummary}
+                  </p>
+                  <div className="flex flex-wrap gap-2 md:gap-4 text-[9px] md:text-[10px] text-gray-400 font-mono">
+                    {app.chips.map((c) => <span key={c}>[ {c} ]</span>)}
+                  </div>
+                  <p className="text-[10px] text-[#1D9E75] uppercase tracking-widest group-hover:text-white transition-colors">
+                    Read the documentation →
+                  </p>
+                </div>
               </div>
-              <p className="text-xs md:text-sm text-gray-300 leading-relaxed max-w-md font-light">
-                An installable offline-first inventory and point-of-sale app for a plumbing/hardware
-                shop, syncing stock live to a Google Sheet. Selling or restocking while offline queues
-                locally and syncs automatically once back online.
-              </p>
-              <div className="flex flex-wrap gap-2 md:gap-4 text-[9px] md:text-[10px] text-gray-400 font-mono">
-                <span>[ React / Vite ]</span>
-                <span>[ PWA / Offline-first ]</span>
-                <span>[ Google Apps Script ]</span>
-              </div>
-              <p className="text-[10px] text-[#1D9E75] uppercase tracking-widest group-hover:text-white transition-colors">
-                Click to explore →
-              </p>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
@@ -956,115 +830,7 @@ const Portfolio = () => {
       {/* CV Overlay */}
       <CVOverlay isOpen={isCVOpen} onClose={() => setIsCVOpen(false)} cvUrl={assetUrl('/Victory_Kanake_CV.pdf')} />
 
-      {/* M-Pesa Tracker Full-screen Modal */}
-      {showMpesaTracker && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 50,
-            background: 'rgba(3, 3, 3, 0.97)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-            overflowY: 'auto',
-            animation: 'titanicFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-        >
-          <button
-            onClick={() => setShowMpesaTracker(false)}
-            onMouseEnter={() => setCloseXHovered(true)}
-            onMouseLeave={() => setCloseXHovered(false)}
-            aria-label="Close M-Pesa tracker demo"
-            style={{
-              position: 'fixed',
-              top: '20px',
-              right: '24px',
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              background: closeXHovered ? 'rgba(232,72,85,0.15)' : 'rgba(255,255,255,0.07)',
-              border: `1px solid ${closeXHovered ? 'rgba(232,72,85,0.5)' : 'rgba(255,255,255,0.14)'}`,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 60,
-              transform: closeXHovered ? 'rotate(90deg) scale(1.1)' : 'rotate(0deg) scale(1)',
-              transition: 'background 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-              padding: 0,
-              fontSize: 0,
-            }}
-          >
-            <span style={{ position: 'absolute', width: '13px', height: '1.5px', background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)', borderRadius: '2px', transform: 'rotate(45deg)', transition: 'background 0.2s ease' }} />
-            <span style={{ position: 'absolute', width: '13px', height: '1.5px', background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)', borderRadius: '2px', transform: 'rotate(-45deg)', transition: 'background 0.2s ease' }} />
-          </button>
-          <div
-            style={{
-              maxWidth: '1100px',
-              margin: '0 auto',
-              padding: '20px 16px 56px',
-              animation: 'titanicSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-          >
-            <MpesaTrackerDashboard />
-          </div>
-        </div>
-      )}
 
-      {/* Alita Flow Showcase Full-screen Modal */}
-      {showAlitaFlow && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 50,
-            background: 'rgba(3, 3, 3, 0.97)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-            overflowY: 'auto',
-            animation: 'titanicFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-        >
-          <button
-            onClick={() => setShowAlitaFlow(false)}
-            onMouseEnter={() => setCloseXHovered(true)}
-            onMouseLeave={() => setCloseXHovered(false)}
-            aria-label="Close Alita Flow showcase"
-            style={{
-              position: 'fixed',
-              top: '20px',
-              right: '24px',
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              background: closeXHovered ? 'rgba(232,72,85,0.15)' : 'rgba(255,255,255,0.07)',
-              border: `1px solid ${closeXHovered ? 'rgba(232,72,85,0.5)' : 'rgba(255,255,255,0.14)'}`,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 60,
-              transform: closeXHovered ? 'rotate(90deg) scale(1.1)' : 'rotate(0deg) scale(1)',
-              transition: 'background 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-              padding: 0,
-              fontSize: 0,
-            }}
-          >
-            <span style={{ position: 'absolute', width: '13px', height: '1.5px', background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)', borderRadius: '2px', transform: 'rotate(45deg)', transition: 'background 0.2s ease' }} />
-            <span style={{ position: 'absolute', width: '13px', height: '1.5px', background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)', borderRadius: '2px', transform: 'rotate(-45deg)', transition: 'background 0.2s ease' }} />
-          </button>
-          <div
-            style={{
-              maxWidth: '1100px',
-              margin: '0 auto',
-              padding: '20px 16px 56px',
-              animation: 'titanicSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-          >
-            <AlitaFlowShowcase />
-          </div>
-        </div>
-      )}
 
       {/* â”€â”€ Titanic Dashboard Full-screen Modal â”€â”€ */}
       {showTitanicDashboard && (
@@ -1144,76 +910,6 @@ const Portfolio = () => {
         </div>
       )}
 
-      {/* Darts App Full-screen Modal */}
-      {showDartsApp && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 50,
-            background: 'rgba(3, 3, 3, 0.97)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-            overflow: 'hidden',
-            animation: 'titanicFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-        >
-          <button
-            onClick={() => setShowDartsApp(false)}
-            onMouseEnter={() => setCloseXHovered(true)}
-            onMouseLeave={() => setCloseXHovered(false)}
-            aria-label="Close darts app"
-            style={{
-              position: 'fixed',
-              top: '20px',
-              right: '24px',
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              background: closeXHovered ? 'rgba(232,72,85,0.15)' : 'rgba(255,255,255,0.07)',
-              border: `1px solid ${closeXHovered ? 'rgba(232,72,85,0.5)' : 'rgba(255,255,255,0.14)'}`,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 60,
-              transform: closeXHovered ? 'rotate(90deg) scale(1.1)' : 'rotate(0deg) scale(1)',
-              transition: 'background 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-              padding: 0,
-              fontSize: 0,
-            }}
-          >
-            <span style={{
-              position: 'absolute',
-              width: '13px', height: '1.5px',
-              background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)',
-              borderRadius: '2px',
-              transform: 'rotate(45deg)',
-              transition: 'background 0.2s ease',
-            }} />
-            <span style={{
-              position: 'absolute',
-              width: '13px', height: '1.5px',
-              background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)',
-              borderRadius: '2px',
-              transform: 'rotate(-45deg)',
-              transition: 'background 0.2s ease',
-            }} />
-          </button>
-
-          <iframe
-            title="Darts scoring app"
-            src={assetUrl('/darts-app/index.html')}
-            style={{
-              width: '100%',
-              height: '100%',
-              border: 0,
-              display: 'block',
-              animation: 'titanicSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-          />
-        </div>
-      )}
 
       {/* Data Pipeline Full-screen Modal */}
       {showPipeline && (
@@ -1319,75 +1015,21 @@ const Portfolio = () => {
         </div>
       )}
 
-      {/* Shii Ngapi Full-screen Modal */}
-      {showShiiNgapi && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 50,
-            background: 'rgba(3, 3, 3, 0.97)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-            overflow: 'hidden',
-            animation: 'titanicFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-        >
-          <button
-            onClick={() => setShowShiiNgapi(false)}
-            onMouseEnter={() => setCloseXHovered(true)}
-            onMouseLeave={() => setCloseXHovered(false)}
-            aria-label="Close Shii Ngapi demo"
-            style={{
-              position: 'fixed',
-              top: '20px',
-              right: '24px',
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              background: closeXHovered ? 'rgba(232,72,85,0.15)' : 'rgba(255,255,255,0.07)',
-              border: `1px solid ${closeXHovered ? 'rgba(232,72,85,0.5)' : 'rgba(255,255,255,0.14)'}`,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 60,
-              transform: closeXHovered ? 'rotate(90deg) scale(1.1)' : 'rotate(0deg) scale(1)',
-              transition: 'background 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-              padding: 0,
-              fontSize: 0,
-            }}
-          >
-            <span style={{
-              position: 'absolute',
-              width: '13px', height: '1.5px',
-              background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)',
-              borderRadius: '2px',
-              transform: 'rotate(45deg)',
-              transition: 'background 0.2s ease',
-            }} />
-            <span style={{
-              position: 'absolute',
-              width: '13px', height: '1.5px',
-              background: closeXHovered ? '#E84855' : 'rgba(255,255,255,0.65)',
-              borderRadius: '2px',
-              transform: 'rotate(-45deg)',
-              transition: 'background 0.2s ease',
-            }} />
-          </button>
 
-          <iframe
-            title="Shii Ngapi transit planner demo"
-            src={assetUrl('/shii-ngapi-demo/index.html')}
-            style={{
-              width: '100%',
-              height: '100%',
-              border: 0,
-              display: 'block',
-              animation: 'titanicSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-          />
-        </div>
+      {/* App project modal: Documentation / Screenshots / Live demo */}
+      {activeApp && APP_DOCS[activeApp] && (
+        <AppModal
+          app={APP_DOCS[activeApp]}
+          onClose={() => setActiveApp(null)}
+          assetUrl={assetUrl}
+          renderDemo={(id) => {
+            if (id === 'darts') return assetUrl('/darts-app/index.html');
+            if (id === 'shii-ngapi') return assetUrl('/shii-ngapi-demo/index.html');
+            if (id === 'mpesa') return <MpesaTrackerDashboard />;
+            if (id === 'alita-flow') return <AlitaFlowShowcase />;
+            return null;
+          }}
+        />
       )}
 
       <style>{`

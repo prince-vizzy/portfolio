@@ -1,16 +1,20 @@
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, NameObject
 
-CV_SOURCE = "Victory_Kanake_CV-clickable.pdf"
+CV_SOURCE = "Victory_Kanake_CV.pdf"
 JKUAT_SOURCE = "public/jkuat-reference.pdf"
 MAYERFIELD_SOURCE = "public/mayerfield-reference.pdf"
 OUTPUT = "Victory_Kanake_CV-complete-with-references.pdf"
 
+CV_PAGES = len(PdfReader(CV_SOURCE).pages)  # the reference PDFs are appended after the CV pages
+JKUAT_PAGE = CV_PAGES
+MAYERFIELD_PAGE = CV_PAGES + 1
+
 LINK_TARGETS = {
-    "file:///C:/Users/HP/Documents/portfolio/jkuat-reference.pdf": 2,
-    "https://vic-k.vercel.app/jkuat-reference.pdf": 2,
-    "file:///C:/Users/HP/Documents/portfolio/mayerfield-reference.pdf": 3,
-    "https://vic-k.vercel.app/mayerfield-reference.pdf": 3,
+    "file:///C:/Users/HP/Documents/portfolio/jkuat-reference.pdf": JKUAT_PAGE,
+    "https://vic-k.vercel.app/jkuat-reference.pdf": JKUAT_PAGE,
+    "file:///C:/Users/HP/Documents/portfolio/mayerfield-reference.pdf": MAYERFIELD_PAGE,
+    "https://vic-k.vercel.app/mayerfield-reference.pdf": MAYERFIELD_PAGE,
 }
 
 writer = PdfWriter()
@@ -21,11 +25,12 @@ for source in (CV_SOURCE, JKUAT_SOURCE, MAYERFIELD_SOURCE):
         writer.add_page(page)
 
 writer.add_outline_item("CV", 0)
-writer.add_outline_item("JKUAT reference", 2)
-writer.add_outline_item("Mayerfield reference", 3)
+writer.add_outline_item("JKUAT reference", JKUAT_PAGE)
+writer.add_outline_item("Mayerfield reference", MAYERFIELD_PAGE)
 
-cv_reference_page = writer.pages[1]
-annots = cv_reference_page.get("/Annots")
+annots = []
+for page in writer.pages[:CV_PAGES]:
+    annots.extend(page.get("/Annots") or [])
 
 if annots:
     for annot in annots:
