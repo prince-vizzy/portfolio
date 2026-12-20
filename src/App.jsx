@@ -792,16 +792,14 @@ const Portfolio = () => {
                 onKeyDown={e => e.key === 'Enter' && setActiveApp(id)}
                 aria-label={`Open ${app.title} case study`}
               >
-                <div className={app.fullSize ? 'w-full' : 'w-full md:w-56'}>
-                  <TiltedCard
-                    imageSrc={assetUrl(app.cardImage)}
-                    altText={app.cardAlt}
-                    containerHeight="auto"
-                    imageWidth="100%"
-                    objectFit="contain"
-                    {...(app.fullSize ? { imageHeight: 'min(85vw, 640px)' } : {})}
-                  />
-                </div>
+                <TiltedCard
+                  imageSrc={assetUrl(app.cardImage)}
+                  altText={app.cardAlt}
+                  containerHeight="auto"
+                  imageWidth="100%"
+                  objectFit={app.cardFit || 'cover'}
+                  imageBackground={app.cardBg}
+                />
                 <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">
                   <div className="flex items-center gap-4">
                     <h4 className="text-base md:text-xl font-light tracking-widest uppercase group-hover:text-[#217522] transition-all leading-tight">

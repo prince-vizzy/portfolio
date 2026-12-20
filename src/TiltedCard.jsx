@@ -16,6 +16,7 @@ export default function TiltedCard({
   imageHeight = '300px',
   imageWidth = '300px',
   objectFit = 'cover',
+  imageBackground = undefined,
   scaleOnHover = 1.1,
   rotateAmplitude = 14,
   showMobileWarning = true,
@@ -90,7 +91,7 @@ export default function TiltedCard({
           src={imageSrc}
           alt={altText}
           className="absolute top-0 left-0 rounded-[15px] will-change-transform [transform:translateZ(0)]"
-          style={{ width: imageWidth, height: imageHeight, objectFit }}
+          style={{ width: imageWidth, height: imageHeight, objectFit, background: imageBackground }}
         />
 
         {displayOverlayContent && overlayContent && (

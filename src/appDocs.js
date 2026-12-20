@@ -3,6 +3,8 @@
 // Structure of every entry (modelled on developer case-study guides):
 //   facts     summary header: role, type, timeline, status
 //   sections  The problem / Approach / What it does / Key decisions / Outcome and what is next
+// cardFit / cardBg: how the card image sits in the shared 100% x 300px box (cover by default;
+// logos use contain on their own background colour).
 // repo: public GitHub URL, shown as a link (left out for private repos).
 // A bullet is either a string or { t: 'bold lead', d: 'explanation' }.
 
@@ -12,7 +14,8 @@ export const APP_DOCS = {
     title: 'Border Wallet',
     tag: 'Android · Flutter',
     cardImage: '/border-wallet-logo.png',
-    fullSize: true,
+    cardFit: 'contain',
+    cardBg: '#122c1c',
     cardAlt: 'Border Wallet app icon',
     cardSummary:
       'An Android app for money agents at the Kenya–Tanzania border: customer balances, payouts in the other currency at the rate used, and numbered receipts, working offline.',
@@ -73,7 +76,8 @@ export const APP_DOCS = {
     title: 'Enduata Maize Logistics',
     tag: 'Android · Flutter',
     cardImage: '/enduata-logo.png',
-    fullSize: true,
+    cardFit: 'contain',
+    cardBg: '#fefefe',
     cardAlt: 'Enduata app logo',
     cardSummary:
       'A trip-recording app for a maize haulage business: every purchase, route tax, fuel stop and sale on a trip, with profit per trip, per truck and per month.',
@@ -189,6 +193,8 @@ export const APP_DOCS = {
     title: 'Alita Flow',
     tag: 'PWA · React',
     cardImage: '/alita-flow.png',
+    cardFit: 'contain',
+    cardBg: '#ffffff',
     cardAlt: 'Alita Flow — Inventory & Sales PWA',
     cardSummary:
       'An installable offline-first inventory and point-of-sale app for a plumbing/hardware shop, syncing stock live to a Google Sheet.',
