@@ -3,6 +3,7 @@
 // Structure of every entry (modelled on developer case-study guides):
 //   facts     summary header: role, type, timeline, status
 //   sections  The problem / Approach / What it does / Key decisions / Outcome and what is next
+// repo: public GitHub URL, shown as a link (left out for private repos).
 // A bullet is either a string or { t: 'bold lead', d: 'explanation' }.
 
 export const APP_DOCS = {
@@ -11,6 +12,7 @@ export const APP_DOCS = {
     title: 'Border Wallet',
     tag: 'Android · Flutter',
     cardImage: '/border-wallet-logo.png',
+    fullSize: true,
     cardAlt: 'Border Wallet app icon',
     cardSummary:
       'An Android app for money agents at the Kenya–Tanzania border: customer balances, payouts in the other currency at the rate used, and numbered receipts, working offline.',
@@ -71,6 +73,7 @@ export const APP_DOCS = {
     title: 'Enduata Maize Logistics',
     tag: 'Android · Flutter',
     cardImage: '/enduata-logo.png',
+    fullSize: true,
     cardAlt: 'Enduata app logo',
     cardSummary:
       'A trip-recording app for a maize haulage business: every purchase, route tax, fuel stop and sale on a trip, with profit per trip, per truck and per month.',
@@ -182,6 +185,7 @@ export const APP_DOCS = {
 
   'alita-flow': {
     id: 'alita-flow',
+    repo: 'https://github.com/prince-vizzy/alita-flow',
     title: 'Alita Flow',
     tag: 'PWA · React',
     cardImage: '/alita-flow.png',
@@ -237,6 +241,7 @@ export const APP_DOCS = {
 
   mpesa: {
     id: 'mpesa',
+    repo: 'https://github.com/prince-vizzy/mpesa-budget',
     title: 'M-Pesa Budget Tracker',
     tag: 'Android · Flutter',
     cardImage: '/finance.png',
@@ -291,6 +296,7 @@ export const APP_DOCS = {
 
   'shii-ngapi': {
     id: 'shii-ngapi',
+    repo: 'https://github.com/prince-vizzy/shii-ngapi',
     title: 'Shii Ngapi',
     tag: 'Web · Python / Flask',
     cardImage: '/matatu-hero.png',
@@ -344,6 +350,7 @@ export const APP_DOCS = {
 
   darts: {
     id: 'darts',
+    repo: 'https://github.com/prince-vizzy/darts',
     title: 'Darts Scoring App',
     tag: 'Web · React',
     cardImage: '/darts.png',

@@ -792,13 +792,14 @@ const Portfolio = () => {
                 onKeyDown={e => e.key === 'Enter' && setActiveApp(id)}
                 aria-label={`Open ${app.title} case study`}
               >
-                <div className="w-full md:w-56">
+                <div className={app.fullSize ? 'w-full' : 'w-full md:w-56'}>
                   <TiltedCard
                     imageSrc={assetUrl(app.cardImage)}
                     altText={app.cardAlt}
                     containerHeight="auto"
                     imageWidth="100%"
                     objectFit="contain"
+                    {...(app.fullSize ? { imageHeight: 'min(85vw, 640px)' } : {})}
                   />
                 </div>
                 <div className="mt-4 md:mt-8 space-y-2 md:space-y-4">

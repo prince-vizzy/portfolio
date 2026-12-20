@@ -87,6 +87,17 @@ export default function AppModal({ app, onClose }) {
           {app.title}
         </h2>
 
+        {app.repo && (
+          <a
+            href={app.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'inline-block', margin: '-8px 0 18px', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: MINT, textDecoration: 'none', borderBottom: `1px solid ${MINT}` }}
+          >
+            View source on GitHub ↗
+          </a>
+        )}
+
         {/* Summary header */}
         <dl
           style={{
